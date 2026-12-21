@@ -4,27 +4,74 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{% block title %}{{ nome_aplicacao }}{% endblock %} · {{ nome_aplicacao }}</title>
+    <meta name="csrf-token-favorito" content="{{ csrf_token('favorito') }}">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230b1a3f'/%3E%3C/svg%3E">
     {% block stylesheets %}{% endblock %}
     {% block javascripts %}
         {{ importmap('app') }}
     {% endblock %}
 </head>
 <body>
+    <a class="visually-hidden-focusable link-pular" href="#conteudo">Pular para o conteúdo</a>
+
     <header class="topo">
         <div class="container topo__barra">
             <a class="topo__marca" href="{{ path('consulta') }}">
                 <twig:Icone nome="balanca" class="topo__logo" />
                 <span>{{ nome_aplicacao }}</span>
             </a>
+            {% set rota = app.current_route %}
+            <nav class="topo__nav" aria-label="Principal">
+                <a class="topo__link{{ rota == 'consulta' ? ' is-ativo' : '' }}" href="{{ path('consulta') }}"{% if rota == 'consulta' %} aria-current="page"{% endif %}>
+                    <twig:Icone nome="folder2" /> Processos
+                </a>
+                <a class="topo__link{{ rota == 'favoritos' ? ' is-ativo' : '' }}" href="{{ path('favoritos') }}"{% if rota == 'favoritos' %} aria-current="page"{% endif %}>
+                    <twig:Icone nome="star" /> Favoritos
+                </a>
+            </nav>
+            <div class="topo__usuario" aria-label="Usuário (fictício): André Recker">
+                <span class="topo__avatar" aria-hidden="true">AR</span>
+                <span class="topo__nome" aria-hidden="true">André Recker</span>
+            </div>
         </div>
     </header>
 
-    <main id="conteudo" class="container pagina">
+    <main id="conteudo" class="container pagina" tabindex="-1">
         {% block body %}{% endblock %}
     </main>
 
     <footer class="rodape">
         <div class="container">© {{ 'now'|date('Y') }} {{ nome_aplicacao }} · Dados fictícios para o desafio técnico</div>
     </footer>
+
+    {# Painel lateral de detalhes (Desktop 02). Conteúdo carregado sob demanda por assets/js/detalhes.js. #}
+    <div class="offcanvas offcanvas-end painel-detalhes" tabindex="-1" id="painel-detalhes"
+         aria-labelledby="painel-detalhes-titulo">
+        <div class="offcanvas-header">
+            <h2 class="offcanvas-title" id="painel-detalhes-titulo">Detalhes do processo</h2>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Fechar detalhes"></button>
+        </div>
+        <div class="offcanvas-body" data-detalhes-corpo aria-busy="false"></div>
+    </div>
+    <template id="modelo-detalhes-carregando">
+        <twig:EstadoMensagem tipo="carregando" titulo="Carregando detalhes…" />
+    </template>
+    <template id="modelo-detalhes-erro">
+        <twig:EstadoMensagem tipo="erro" titulo="Não foi possível carregar os detalhes" mensagem="Verifique a conexão e tente novamente.">
+            <button type="button" class="btn btn-primary" data-acao="detalhes-tentar">
+                <twig:Icone nome="arrow-clockwise" /> Tentar novamente
+            </button>
+        </twig:EstadoMensagem>
+    </template>
+
+    {# Avisos curtos (ex.: falha ao favoritar). Texto inserido via textContent por assets/js/aviso.js. #}
+    <div class="toast-container position-fixed bottom-0 end-0 p-3">
+        <div class="toast align-items-center text-bg-dark border-0" id="aviso" role="alert" aria-live="assertive" aria-atomic="true">
+            <div class="d-flex">
+                <div class="toast-body" data-aviso-mensagem></div>
+                <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Fechar aviso"></button>
+            </div>
+        </div>
+    </div>
 </body>
 </html>
