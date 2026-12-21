@@ -1,0 +1,13 @@
+/.env.local
+/.env.local.php
+/.env.*.local
+/config/secrets/prod/prod.decrypt.private.php
+/public/bundles/
+/var/
+/vendor/
+/public/assets/
+/assets/vendor/
+/.phpunit.cache/
+/composer.sandbox.json
+/composer.sandbox.lock
+/config/reference.php
