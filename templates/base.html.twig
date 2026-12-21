@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}{{ nome_aplicacao }}{% endblock %} · {{ nome_aplicacao }}</title>
+    {% block stylesheets %}{% endblock %}
+    {% block javascripts %}
+        {{ importmap('app') }}
+    {% endblock %}
+</head>
+<body>
+    <header class="topo">
+        <div class="container topo__barra">
+            <a class="topo__marca" href="{{ path('consulta') }}">{{ nome_aplicacao }}</a>
+        </div>
+    </header>
+
+    <main id="conteudo" class="container pagina">
+        {% block body %}{% endblock %}
+    </main>
+
+    <footer class="rodape">
+        <div class="container">© {{ 'now'|date('Y') }} {{ nome_aplicacao }} · Dados fictícios para o desafio técnico</div>
+    </footer>
+</body>
+</html>
