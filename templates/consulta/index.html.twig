@@ -1,13 +1,13 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Consulta de processos · Portal Jurídico</title>
-</head>
-<body>
-    <h1>Consulta de processos</h1>
-    <p>Pesquise e acompanhe processos judiciais de forma rápida e segura.</p>
+{% extends 'base.html.twig' %}
+
+{% block title %}Consulta de processos{% endblock %}
+
+{% block body %}
+    <header class="cabecalho-pagina">
+        <h1>Consulta de processos</h1>
+        <p>Pesquise e acompanhe processos judiciais de forma rápida e segura.</p>
+    </header>
+
     <ul>
         {% for processo in resultado.itens %}
             <li>{{ processo.numero }} — {{ processo.partesTexto() }}</li>
@@ -15,5 +15,4 @@
             <li>Nenhum processo encontrado</li>
         {% endfor %}
     </ul>
-</body>
-</html>
+{% endblock %}
