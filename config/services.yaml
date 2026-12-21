@@ -1,0 +1,24 @@
+parameters:
+    # Habilita os parâmetros ?simular=erro|lento|vazio apenas em ambiente de desenvolvimento/teste.
+    app.simulacao_habilitada: '%env(bool:APP_SIMULACAO)%'
+
+services:
+    _defaults:
+        autowire: true
+        autoconfigure: true
+        bind:
+            bool $simulacaoHabilitada: '%app.simulacao_habilitada%'
+
+    App\:
+        resource: '../src/'
+        exclude:
+            - '../src/DependencyInjection/'
+            - '../src/Entity/'
+            - '../src/Dto/'
+            - '../src/Kernel.php'
+
+when@test:
+    services:
+        # Sem Monolog, o logger padrão escreve no stderr; nos testes os 4xx/5xx esperados poluiriam a saída.
+        logger:
+            class: Psr\Log\NullLogger

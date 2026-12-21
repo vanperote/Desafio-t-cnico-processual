@@ -1,0 +1,9 @@
+twig:
+    file_name_pattern: '*.twig'
+    form_themes: []
+    globals:
+        nome_aplicacao: 'Portal Jurídico'
+
+when@test:
+    twig:
+        strict_variables: true

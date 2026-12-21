@@ -49,3 +49,10 @@ portal-juridico/
     ├── Functional/
     └── Unit/
 ```
+
+## Setup
+
+```bash
+composer install
+```
+
