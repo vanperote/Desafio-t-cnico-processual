@@ -19,3 +19,34 @@ com **MySQL 8** modelado a partir do material de apoio. Sem Stimulus nem outro f
 | Persistência | Doctrine ORM, Migrations e Fixtures |
 | Testes | PHPUnit 11 |
 | Dependências | Composer 2 |
+
+## Estrutura de pastas
+
+```
+portal-juridico/
+├── assets/          CSS e JavaScript
+│   ├── js/
+│   └── styles/
+├── bin/             comandos de console
+├── config/          configuração do Symfony
+│   └── packages/
+├── migrations/      estrutura do banco
+├── public/          ponto de entrada HTTP
+├── src/             código PHP
+│   ├── Controller/
+│   ├── DataFixtures/
+│   ├── Dto/
+│   ├── Entity/
+│   ├── Repository/
+│   ├── Service/
+│   ├── Twig/
+│   └── Util/
+├── templates/       páginas e componentes Twig
+│   ├── components/
+│   ├── consulta/
+│   ├── favoritos/
+│   └── processo/
+└── tests/           testes automatizados
+    ├── Functional/
+    └── Unit/
+```
