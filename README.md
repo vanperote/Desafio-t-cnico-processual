@@ -50,3 +50,11 @@ portal-juridico/
     ├── Functional/
     └── Unit/
 ```
+
+## Setup
+
+```bash
+composer install
+```
+
+O `composer install` baixa as dependências PHP e o Bootstrap (via AssetMapper). Crie um `.env` só na máquina local, com `APP_ENV`, `APP_SECRET` e `DATABASE_URL`. Arquivos `.env` não vão para o Git.
