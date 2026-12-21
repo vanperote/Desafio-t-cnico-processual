@@ -3,10 +3,34 @@
 {% block title %}Consulta de processos{% endblock %}
 
 {% block body %}
+{% set filtro = resultado.filtro %}
     <header class="cabecalho-pagina">
         <h1>Consulta de processos</h1>
         <p>Pesquise e acompanhe processos judiciais de forma rápida e segura.</p>
     </header>
+
+    <form id="form-filtros" class="card-filtros" action="{{ path('consulta') }}" method="get" role="search"
+          aria-label="Filtrar processos">
+        <div>
+            <label for="filtro-numero">Número do processo</label>
+            <input id="filtro-numero" name="numero" value="{{ filtro.numero }}" placeholder="Ex.: 0001234-56.2024.8.19.0001">
+        </div>
+        <div>
+            <label for="filtro-parte">Parte</label>
+            <input id="filtro-parte" name="parte" value="{{ filtro.parte }}" placeholder="Nome da parte">
+        </div>
+        <div>
+            <label for="filtro-situacao">Situação</label>
+            <select id="filtro-situacao" name="situacao">
+                <option value="">Todas</option>
+                {% for situacao in situacoes %}
+                    <option value="{{ situacao.chave }}"{{ situacao.chave == filtro.situacao ? ' selected' : '' }}>{{ situacao.descricao }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <button type="submit">Buscar</button>
+        <a href="{{ path('consulta') }}">Limpar filtros</a>
+    </form>
 
     <ul>
         {% for processo in resultado.itens %}
