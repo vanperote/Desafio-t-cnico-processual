@@ -1,0 +1,18 @@
+{#
+  Card de indicador numérico.
+  Props:
+    valor    (int, obrigatório)
+    rotulo   (string, obrigatório)
+    icone    nome do ícone (ver Icone.html.twig)
+    variante info | alerta | sucesso | perigo | neutro
+    chave    identificador opcional (data-indicador), usado pelo JS para atualizar o valor
+  Exemplo: <twig:CardIndicador :valor="5" rotulo="Em andamento" icone="arrow-repeat" variante="info" />
+#}
+{% props valor, rotulo, icone = 'folder2', variante = 'neutro', chave = null %}
+<div {{ attributes.defaults({class: 'card-indicador card-indicador--' ~ variante}) }}{% if chave %} data-indicador="{{ chave }}"{% endif %}>
+    <span class="card-indicador__icone" aria-hidden="true"><twig:Icone nome="{{ icone }}" /></span>
+    <p class="card-indicador__texto">
+        <strong class="card-indicador__valor" data-indicador-valor>{{ valor }}</strong>
+        <span class="card-indicador__rotulo">{{ rotulo }}</span>
+    </p>
+</div>
