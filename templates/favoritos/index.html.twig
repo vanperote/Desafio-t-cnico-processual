@@ -1,0 +1,43 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Meus favoritos{% endblock %}
+
+{% block body %}
+{% set total = itens|length %}
+<div data-favoritos-lista>
+    <header class="cabecalho-pagina">
+        <h1>Meus favoritos</h1>
+        <p>Processos que você marcou com a estrela para acompanhar.</p>
+    </header>
+
+    <section class="indicadores" aria-labelledby="titulo-indicadores">
+        <h2 id="titulo-indicadores" class="visually-hidden">Resumo dos favoritos</h2>
+        <ul class="grade-indicadores">
+            {% for indicador in indicadores %}
+                <li>
+                    <twig:CardIndicador :valor="indicador.valor" :rotulo="indicador.rotulo" :chave="indicador.chave"
+                                        :icone="situacao_icone(indicador.chave)" :variante="situacao_variante(indicador.chave)" />
+                </li>
+            {% endfor %}
+        </ul>
+    </section>
+
+    <section class="card-lista" aria-labelledby="titulo-favoritos">
+        <header class="card-lista__topo">
+            <h2 class="card-lista__titulo" id="titulo-favoritos" tabindex="-1">
+                Favoritos <span class="card-lista__contagem" data-favoritos-contagem>{{ total == 1 ? '1 processo' : total ~ ' processos' }}</span>
+            </h2>
+        </header>
+        <div data-favoritos-itens>
+            {% if total == 0 %}
+                {{ include('favoritos/_vazio.html.twig') }}
+            {% else %}
+                {{ include('processo/_lista.html.twig', {itens: itens, legenda: 'Processos favoritados'}) }}
+            {% endif %}
+        </div>
+    </section>
+
+    <template id="modelo-favoritos-vazio">{{ include('favoritos/_vazio.html.twig') }}</template>
+    <p class="visually-hidden" role="status" aria-live="polite" data-favoritos-anuncio></p>
+</div>
+{% endblock %}

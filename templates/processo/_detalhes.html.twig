@@ -1,0 +1,51 @@
+{#
+  Conteúdo do painel lateral. Variável: detalhe (App\Dto\ProcessoDetalhe).
+  Movimentações em ordem cronológica, mais recente primeiro (lista ordenada <ol>).
+#}
+{% set p = detalhe.resumo %}
+<article class="detalhe" aria-labelledby="detalhe-numero" data-processo-id="{{ p.id }}">
+    <header class="detalhe__topo">
+        <h3 class="detalhe__numero" id="detalhe-numero" tabindex="-1">{{ p.numero }}</h3>
+        <twig:BotaoFavorito :processoId="p.id" :numero="p.numero" :favorito="p.favorito" />
+    </header>
+
+    <dl class="detalhe__dados">
+        <div><dt><twig:Icone nome="file-earmark-text" /> Classe</dt><dd>{{ p.classe }}</dd></div>
+        <div><dt><twig:Icone nome="tag" /> Assunto</dt><dd>{{ detalhe.assunto }}</dd></div>
+        <div>
+            <dt><twig:Icone nome="people" /> Partes</dt>
+            <dd>
+                <ul class="detalhe__partes">
+                    {% for parte in detalhe.partes %}
+                        <li>{{ parte.nome }} <span class="detalhe__polo">({{ parte.polo }})</span></li>
+                    {% else %}
+                        <li>—</li>
+                    {% endfor %}
+                </ul>
+            </dd>
+        </div>
+        <div><dt><twig:Icone nome="clock" /> Situação</dt><dd><twig:Badge :texto="p.situacaoDescricao" :variante="situacao_variante(p.situacaoChave)" /></dd></div>
+        <div><dt><twig:Icone nome="calendar3" /> Distribuição</dt><dd><time datetime="{{ detalhe.dataDistribuicao|date('Y-m-d') }}">{{ detalhe.dataDistribuicao|date('d/m/Y') }}</time></dd></div>
+    </dl>
+
+    {% if detalhe.descricao %}
+        <p class="detalhe__descricao">{{ detalhe.descricao }}</p>
+    {% endif %}
+
+    <section class="detalhe__movimentacoes" aria-labelledby="detalhe-movs">
+        <h4 id="detalhe-movs">Movimentações <span class="visually-hidden">(da mais recente para a mais antiga)</span></h4>
+        {% if detalhe.movimentacoes is empty %}
+            <p class="text-body-secondary">Nenhuma movimentação registrada.</p>
+        {% else %}
+            <ol class="linha-tempo">
+                {% for mov in detalhe.movimentacoes %}
+                    <li class="linha-tempo__item{{ loop.first ? ' is-recente' : '' }}">
+                        <p class="linha-tempo__tipo">{{ mov.tipo }}</p>
+                        <time class="linha-tempo__data" datetime="{{ mov.data|date('c') }}">{{ mov.data|date('d/m/Y H:i') }}</time>
+                        <p class="linha-tempo__descricao">{{ mov.descricao }}</p>
+                    </li>
+                {% endfor %}
+            </ol>
+        {% endif %}
+    </section>
+</article>
