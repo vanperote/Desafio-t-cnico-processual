@@ -1,0 +1,36 @@
+{#
+  Campo de filtro (input ou select) com rótulo associado, ícone opcional e texto de ajuda.
+  Props:
+    id, nome, rotulo         (obrigatórios)
+    tipo                     text | search | select (padrão: text)
+    valor                    valor atual (string|null)
+    placeholder, icone, ajuda
+    opcoes                   para select: { valor: rotulo }
+    opcaoVazia               para select: rótulo da opção sem valor (ex.: "Todas")
+    rotuloVisivel            false = rótulo só para leitores de tela
+    controle                 atributos extras do <input>/<select> (ex.: {inputmode: 'numeric'})
+  Exemplo: <twig:CampoFiltro id="f-parte" nome="parte" rotulo="Parte" icone="person" :valor="filtro.parte" />
+#}
+{% props id, nome, rotulo, tipo = 'text', valor = null, placeholder = null, icone = null, ajuda = null, opcoes = {}, opcaoVazia = null, rotuloVisivel = true, controle = {} %}
+<div {{ attributes.defaults({class: 'campo-filtro'}) }}>
+    <label for="{{ id }}" class="form-label campo-filtro__rotulo{{ rotuloVisivel ? '' : ' visually-hidden' }}">{{ rotulo }}</label>
+    <div class="campo-filtro__controle{{ icone ? ' campo-filtro__controle--icone' : '' }}">
+        {% if icone %}<twig:Icone nome="{{ icone }}" class="campo-filtro__icone" />{% endif %}
+        {% if tipo == 'select' %}
+            <select id="{{ id }}" name="{{ nome }}" class="form-select"
+                {%- if ajuda %} aria-describedby="{{ id }}-ajuda"{% endif %}
+                {{ atributos(controle) }}>
+                {% if opcaoVazia is not null %}<option value="">{{ opcaoVazia }}</option>{% endif %}
+                {% for valorOpcao, rotuloOpcao in opcoes %}
+                    <option value="{{ valorOpcao }}"{{ valorOpcao ~ '' == valor ~ '' ? ' selected' : '' }}>{{ rotuloOpcao }}</option>
+                {% endfor %}
+            </select>
+        {% else %}
+            <input type="{{ tipo in ['text', 'search'] ? tipo : 'text' }}" id="{{ id }}" name="{{ nome }}" value="{{ valor }}" class="form-control"
+                {%- if placeholder %} placeholder="{{ placeholder }}"{% endif %}
+                {%- if ajuda %} aria-describedby="{{ id }}-ajuda"{% endif %}
+                {{ atributos(controle) }} autocomplete="off">
+        {% endif %}
+    </div>
+    {% if ajuda %}<div id="{{ id }}-ajuda" class="form-text">{{ ajuda }}</div>{% endif %}
+</div>
