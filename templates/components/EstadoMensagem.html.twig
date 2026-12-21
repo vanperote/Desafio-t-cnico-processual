@@ -1,0 +1,17 @@
+{#
+  Estado da área de conteúdo: carregando | vazio | erro.
+  Props: tipo, titulo, mensagem (opcional). Bloco "content" recebe ações (ex.: botão "Tentar novamente").
+  Carregando usa role="status"; erro usa role="alert" para ser anunciado por leitores de tela.
+#}
+{% props tipo = 'vazio', titulo, mensagem = null %}
+{% set papel = {carregando: 'status', erro: 'alert'}[tipo] ?? null %}
+<div {{ attributes.defaults({class: 'estado estado--' ~ tipo}) }}{% if papel %} role="{{ papel }}"{% endif %}>
+    {% if tipo == 'carregando' %}
+        <span class="spinner-border estado__spinner" aria-hidden="true"></span>
+    {% else %}
+        <span class="estado__icone" aria-hidden="true"><twig:Icone nome="{{ tipo == 'erro' ? 'exclamation-triangle' : 'inbox' }}" /></span>
+    {% endif %}
+    <p class="estado__titulo">{{ titulo }}</p>
+    {% if mensagem %}<p class="estado__mensagem">{{ mensagem }}</p>{% endif %}
+    {% block content %}{% endblock %}
+</div>
