@@ -12,7 +12,10 @@
 <body>
     <header class="topo">
         <div class="container topo__barra">
-            <a class="topo__marca" href="{{ path('consulta') }}">{{ nome_aplicacao }}</a>
+            <a class="topo__marca" href="{{ path('consulta') }}">
+                <twig:Icone nome="balanca" class="topo__logo" />
+                <span>{{ nome_aplicacao }}</span>
+            </a>
         </div>
     </header>
 

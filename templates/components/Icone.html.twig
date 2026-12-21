@@ -1,0 +1,11 @@
+{# Ícones SVG inline em traço. Decorativos por padrão: aria-hidden. #}
+{% props nome, titulo = null, tamanho = '1em' %}
+{% set icones = {
+    'search': '<circle cx="11" cy="11" r="6.25"/><path d="m20 20-3.6-3.6"/>',
+    'person': '<circle cx="12" cy="8" r="3.25"/><path d="M5.5 19.25c.7-3.1 3.2-5 6.5-5s5.8 1.9 6.5 5"/>',
+    'folder2': '<path d="M3.75 7.25A1.75 1.75 0 0 1 5.5 5.5h3.1c.4 0 .78.17 1.05.47l1.1 1.2c.27.3.65.47 1.05.47H18.5A1.75 1.75 0 0 1 20.25 9.4v7.35A1.75 1.75 0 0 1 18.5 18.5h-13A1.75 1.75 0 0 1 3.75 16.75z"/>',
+    'balanca': '<path d="M12 4.2v14.2"/><path d="M7.2 18.4h9.6"/><path d="M5 8.2h14"/><path d="M5 8.2 2.8 13.4h4.4L5 8.2Z"/><path d="M19 8.2 16.8 13.4h4.4L19 8.2Z"/><circle cx="12" cy="4.2" r="1.15"/>',
+} %}
+<svg {{ attributes.defaults({class: 'icone icone-' ~ nome}) }} xmlns="http://www.w3.org/2000/svg" width="{{ tamanho }}" height="{{ tamanho }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"{% if titulo %} role="img" aria-label="{{ titulo }}"{% else %} aria-hidden="true"{% endif %}>
+    {{ (icones[nome] ?? icones['folder2'])|raw }}
+</svg>
