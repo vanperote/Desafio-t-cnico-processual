@@ -4,11 +4,13 @@
 
 {% block body %}
 {% set filtro = resultado.filtro %}
+<div data-consulta data-url="{{ path('consulta_busca') }}">
     <header class="cabecalho-pagina">
         <h1>Consulta de processos</h1>
         <p>Pesquise e acompanhe processos judiciais de forma rápida e segura.</p>
     </header>
 
+    {# GET comum: sem JavaScript a busca continua funcionando (recarrega a página). Com JS, assets/js/consulta.js intercepta. #}
     <form id="form-filtros" class="card-filtros" action="{{ path('consulta') }}" method="get" role="search"
           aria-label="Filtrar processos">
         <twig:CampoFiltro id="filtro-numero" nome="numero" rotulo="Número do processo" tipo="search" icone="search"
@@ -21,18 +23,28 @@
         <twig:CampoFiltro id="filtro-situacao" nome="situacao" rotulo="Situação" tipo="select"
                           :opcoes="opcoesSituacao" opcaoVazia="Todas" :valor="filtro.situacao" />
         <div class="card-filtros__acoes">
-            <button type="submit" class="btn btn-primary btn-buscar">
+            <button type="submit" class="btn btn-primary btn-buscar" data-consulta-buscar>
                 <twig:Icone nome="search" /> Buscar
             </button>
-            <a class="btn btn-link btn-limpar" href="{{ path('consulta') }}">Limpar filtros</a>
+            <a class="btn btn-link btn-limpar" href="{{ path('consulta') }}" data-acao="limpar-filtros">Limpar filtros</a>
         </div>
     </form>
 
-    <ul>
-        {% for processo in resultado.itens %}
-            <li>{{ processo.numero }} — {{ processo.partesTexto() }}</li>
-        {% else %}
-            <li>Nenhum processo encontrado</li>
-        {% endfor %}
-    </ul>
+    <div class="regiao-resultados" data-consulta-conteudo aria-busy="false">
+        {{ include('consulta/_resultados.html.twig') }}
+    </div>
+
+    <p class="visually-hidden" role="status" aria-live="polite" data-consulta-anuncio></p>
+
+    <template id="modelo-consulta-carregando">
+        <twig:EstadoMensagem tipo="carregando" titulo="Carregando processos…" />
+    </template>
+    <template id="modelo-consulta-erro">
+        <twig:EstadoMensagem tipo="erro" titulo="Não foi possível carregar os processos" mensagem="Ocorreu uma falha na requisição. Seus filtros foram mantidos.">
+            <button type="button" class="btn btn-primary" data-acao="consulta-tentar">
+                <twig:Icone nome="arrow-clockwise" /> Tentar novamente
+            </button>
+        </twig:EstadoMensagem>
+    </template>
+</div>
 {% endblock %}

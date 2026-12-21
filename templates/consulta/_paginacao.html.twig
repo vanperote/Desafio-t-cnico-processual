@@ -1,0 +1,17 @@
+{% set paginas = resultado.totalPaginas() %}
+{% if paginas > 1 %}
+    {% set atual = resultado.filtro.pagina %}
+    <nav class="paginacao" aria-label="Paginação dos resultados">
+        <p class="paginacao__resumo">Página {{ atual }} de {{ paginas }}</p>
+        <ul class="pagination mb-0">
+            {% for pagina in 1..paginas %}
+                <li class="page-item{{ pagina == atual ? ' active' : '' }}">
+                    <a class="page-link" href="{{ path('consulta', resultado.filtro.naPagina(pagina).paraQuery()) }}"
+                       data-pagina="{{ pagina }}"
+                       {% if pagina == atual %}aria-current="page"{% endif %}
+                       aria-label="Página {{ pagina }}">{{ pagina }}</a>
+                </li>
+            {% endfor %}
+        </ul>
+    </nav>
+{% endif %}
