@@ -1,0 +1,42 @@
+{#
+  Fragmento compartilhado pela página (render inicial) e pelo endpoint /processos/busca (assets/js/consulta.js).
+  data-total / data-anuncio alimentam a mensagem para leitores de tela após cada busca.
+#}
+{% set total = resultado.total %}
+{% set rotuloTotal = total == 1 ? '1 processo' : total ~ ' processos' %}
+<div data-total="{{ total }}" data-anuncio="{{ total == 0 ? 'Nenhum processo encontrado' : rotuloTotal ~ (total == 1 ? ' encontrado' : ' encontrados') }}">
+    <section class="indicadores" aria-labelledby="titulo-indicadores">
+        <h2 id="titulo-indicadores" class="visually-hidden">Resumo da busca</h2>
+        <ul class="grade-indicadores">
+            {% for indicador in resultado.indicadores %}
+                <li>
+                    <twig:CardIndicador :valor="indicador.valor" :rotulo="indicador.rotulo" :chave="indicador.chave"
+                                        :icone="situacao_icone(indicador.chave)" :variante="situacao_variante(indicador.chave)" />
+                </li>
+            {% endfor %}
+        </ul>
+    </section>
+
+    <section class="card-lista" aria-labelledby="titulo-resultados">
+        <header class="card-lista__topo">
+            <h2 class="card-lista__titulo" id="titulo-resultados" tabindex="-1">
+                Resultados <span class="card-lista__contagem">{{ rotuloTotal }}</span>
+            </h2>
+            <twig:CampoFiltro id="filtro-ordem" nome="ordem" rotulo="Ordenar por" tipo="select" class="campo-filtro--inline"
+                              :opcoes="ordens" :valor="resultado.filtro.ordem"
+                              :controle="{form: 'form-filtros', 'data-acao': 'ordenar'}" />
+        </header>
+
+        <div data-consulta-lista>
+            {% if resultado.vazio %}
+                <twig:EstadoMensagem tipo="vazio" titulo="Nenhum processo encontrado"
+                                     mensagem="Revise o número, o nome da parte ou a situação selecionada.">
+                    <a class="btn btn-outline-primary" href="{{ path('consulta') }}" data-acao="limpar-filtros">Limpar filtros</a>
+                </twig:EstadoMensagem>
+            {% else %}
+                {{ include('processo/_lista.html.twig', {itens: resultado.itens, legenda: 'Processos encontrados'}) }}
+                {{ include('consulta/_paginacao.html.twig') }}
+            {% endif %}
+        </div>
+    </section>
+</div>
