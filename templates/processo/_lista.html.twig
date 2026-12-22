@@ -1,0 +1,35 @@
+{#
+  Lista responsiva de processos: tabela a partir de lg (≥ 992px), cards abaixo disso.
+  As duas versões usam o mesmo componente ItemResultado; a oculta recebe display:none
+  (e por isso também some para leitores de tela - sem conteúdo duplicado).
+  Variáveis: itens (list<ProcessoResumo>), legenda (string)
+#}
+<div class="d-none d-lg-block">
+    <table class="table tabela-resultados align-middle mb-0">
+        <caption class="visually-hidden">{{ legenda }}</caption>
+        <colgroup>
+            <col class="col-numero"><col class="col-partes"><col class="col-classe">
+            <col class="col-situacao"><col class="col-movimentacao"><col class="col-acoes">
+        </colgroup>
+        <thead>
+            <tr>
+                <th scope="col">Processo</th>
+                <th scope="col">Partes</th>
+                <th scope="col">Classe</th>
+                <th scope="col">Situação</th>
+                <th scope="col">Última movimentação</th>
+                <th scope="col">Ações</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for processo in itens %}
+                <twig:ItemResultado :processo="processo" variante="linha" />
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+<ul class="lista-cards d-lg-none" aria-label="{{ legenda }}">
+    {% for processo in itens %}
+        <li data-processo-id="{{ processo.id }}"><twig:ItemResultado :processo="processo" variante="card" /></li>
+    {% endfor %}
+</ul>

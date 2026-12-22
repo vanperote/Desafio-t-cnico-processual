@@ -1,0 +1,6 @@
+{% if processo.ultimaMovData %}
+    <span class="ultima-mov__tipo">{{ processo.ultimaMovTipo ?? 'Movimentação' }}</span>
+    <time class="ultima-mov__data" datetime="{{ processo.ultimaMovData|date('c') }}">{{ processo.ultimaMovData|date('d/m/Y H:i') }}</time>
+{%- else -%}
+    <span class="text-body-secondary">Sem movimentações</span>
+{%- endif %}

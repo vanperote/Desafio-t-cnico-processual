@@ -1,0 +1,59 @@
+{#
+  Item de resultado de processo, em duas apresentações do mesmo conteúdo:
+    variante="linha" → <tr> para a tabela (desktop)
+    variante="card"  → <article> para a lista em cards (celular/tablet)
+  Props:
+    processo  App\Dto\ProcessoResumo (obrigatório)
+    variante  linha | card
+  Usado na Consulta e em Favoritos. Ações "Detalhes" e número abrem o painel lateral (assets/js/detalhes.js).
+#}
+{% props processo, variante = 'linha' %}
+{% set urlDetalhes = path('processo_detalhes', {id: processo.id}) %}
+{% set partes = processo.partesTexto() ?: '-' %}
+{% set acaoDetalhes = {
+    'data-detalhes-url': urlDetalhes,
+    'data-processo': processo.id,
+} %}
+
+{% if variante == 'card' %}
+    <article {{ attributes.defaults({class: 'card-resultado'}) }} data-processo-id="{{ processo.id }}" data-situacao="{{ processo.situacaoChave }}" aria-labelledby="processo-{{ processo.id }}-card">
+        <header class="card-resultado__topo">
+            <h3 class="card-resultado__numero" id="processo-{{ processo.id }}-card">
+                <button type="button" class="link-processo" {{ atributos(acaoDetalhes) }}>{{ processo.numero }}</button>
+            </h3>
+            <twig:BotaoFavorito :processoId="processo.id" :numero="processo.numero" :favorito="processo.favorito" />
+        </header>
+        <dl class="card-resultado__dados">
+            <div><dt>Partes</dt><dd>{{ partes }}</dd></div>
+            <div><dt>Classe</dt><dd>{{ processo.classe }}</dd></div>
+            <div><dt>Situação</dt><dd><twig:Badge :texto="processo.situacaoDescricao" :variante="situacao_variante(processo.situacaoChave)" /></dd></div>
+            <div>
+                <dt>Última movimentação</dt>
+                <dd>{{ include('processo/_ultima_movimentacao.html.twig', {processo: processo}) }}</dd>
+            </div>
+        </dl>
+        <button type="button" class="btn btn-outline-primary btn-detalhes w-100" {{ atributos(acaoDetalhes) }}
+                aria-label="Ver detalhes do processo {{ processo.numero }}">
+            <twig:Icone nome="eye" /> Detalhes
+        </button>
+    </article>
+{% else %}
+    <tr {{ attributes }} data-processo-id="{{ processo.id }}" data-situacao="{{ processo.situacaoChave }}">
+        <th scope="row" class="tabela-resultados__numero">
+            <button type="button" class="link-processo" {{ atributos(acaoDetalhes) }}>{{ processo.numero }}</button>
+        </th>
+        <td>{{ partes }}</td>
+        <td>{{ processo.classe }}</td>
+        <td><twig:Badge :texto="processo.situacaoDescricao" :variante="situacao_variante(processo.situacaoChave)" /></td>
+        <td>{{ include('processo/_ultima_movimentacao.html.twig', {processo: processo}) }}</td>
+        <td>
+            <div class="tabela-resultados__acoes">
+                <button type="button" class="btn btn-outline-primary btn-detalhes" {{ atributos(acaoDetalhes) }}
+                        aria-label="Ver detalhes do processo {{ processo.numero }}">
+                    <twig:Icone nome="eye" /> Detalhes
+                </button>
+                <twig:BotaoFavorito :processoId="processo.id" :numero="processo.numero" :favorito="processo.favorito" />
+            </div>
+        </td>
+    </tr>
+{% endif %}
