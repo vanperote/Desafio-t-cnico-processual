@@ -11,25 +11,21 @@
 
     <form id="form-filtros" class="card-filtros" action="{{ path('consulta') }}" method="get" role="search"
           aria-label="Filtrar processos">
-        <div>
-            <label for="filtro-numero">Número do processo</label>
-            <input id="filtro-numero" name="numero" value="{{ filtro.numero }}" placeholder="Ex.: 0001234-56.2024.8.19.0001">
+        <twig:CampoFiltro id="filtro-numero" nome="numero" rotulo="Número do processo" tipo="search" icone="search"
+                          placeholder="Ex.: 0001234-56.2024.8.19.0001" :valor="filtro.numero"
+                          :controle="{inputmode: 'numeric', maxlength: 30}" />
+        <twig:CampoFiltro id="filtro-parte" nome="parte" rotulo="Parte" tipo="search" icone="person"
+                          placeholder="Nome da parte" :valor="filtro.parte" :controle="{maxlength: 100}" />
+        {% set opcoesSituacao = {} %}
+        {% for situacao in situacoes %}{% set opcoesSituacao = opcoesSituacao|merge({(situacao.chave): situacao.descricao}) %}{% endfor %}
+        <twig:CampoFiltro id="filtro-situacao" nome="situacao" rotulo="Situação" tipo="select"
+                          :opcoes="opcoesSituacao" opcaoVazia="Todas" :valor="filtro.situacao" />
+        <div class="card-filtros__acoes">
+            <button type="submit" class="btn btn-primary btn-buscar">
+                <twig:Icone nome="search" /> Buscar
+            </button>
+            <a class="btn btn-link btn-limpar" href="{{ path('consulta') }}">Limpar filtros</a>
         </div>
-        <div>
-            <label for="filtro-parte">Parte</label>
-            <input id="filtro-parte" name="parte" value="{{ filtro.parte }}" placeholder="Nome da parte">
-        </div>
-        <div>
-            <label for="filtro-situacao">Situação</label>
-            <select id="filtro-situacao" name="situacao">
-                <option value="">Todas</option>
-                {% for situacao in situacoes %}
-                    <option value="{{ situacao.chave }}"{{ situacao.chave == filtro.situacao ? ' selected' : '' }}>{{ situacao.descricao }}</option>
-                {% endfor %}
-            </select>
-        </div>
-        <button type="submit">Buscar</button>
-        <a href="{{ path('consulta') }}">Limpar filtros</a>
     </form>
 
     <ul>

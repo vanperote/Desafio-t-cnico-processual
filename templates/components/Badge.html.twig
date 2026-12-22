@@ -1,0 +1,12 @@
+{#
+  Badge de status.
+  Props:
+    texto     (string, obrigatório) - rótulo exibido
+    variante  (string) - info | alerta | sucesso | perigo | neutro (padrão)
+  Exemplo: <twig:Badge texto="Em andamento" variante="info" />
+#}
+{% props texto, variante = 'neutro' %}
+{% set variante = variante in ['info', 'alerta', 'sucesso', 'perigo', 'neutro'] ? variante : 'neutro' %}
+<span {{ attributes.defaults({class: 'badge-status badge-status--' ~ variante}) }}>
+    <span class="badge-status__ponto" aria-hidden="true"></span>{{ texto }}
+</span>
