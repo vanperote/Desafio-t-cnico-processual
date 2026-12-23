@@ -212,7 +212,7 @@ h1, h2, h3, h4, .offcanvas-title {
 .lista-cards { list-style: none; margin: 0; padding: 0 1rem 1rem; display: grid; grid-template-columns: 1fr; gap: .75rem; }
 @media (min-width: 768px) { .lista-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 0 1.25rem 1.25rem; } }
 .card-resultado { height: 100%; display: flex; flex-direction: column; gap: .9rem; border: 1px solid var(--pj-borda); border-radius: var(--pj-raio-sm); padding: 1rem; }
-.card-resultado__topo { display: flex; align-items: flex-start; justify-content: space-between; gap: .5rem; }
+.card-resultado__topo { display: flex; align-items: flex-start; justify-content: space-between; gap: .5rem; min-width: 0; }
 .card-resultado__numero { font-family: var(--bs-body-font-family); font-size: .95rem; margin: 0; min-width: 0; }
 .card-resultado__dados { display: grid; gap: .6rem; margin: 0; flex: 1; }
 .card-resultado__dados > div { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: .5rem; }
