@@ -5,6 +5,7 @@ namespace App\Controller;
 use App\Dto\FiltroProcesso;
 use App\Repository\SituacaoRepository;
 use App\Service\ConsultaProcessos;
+use App\Service\SimuladorDeEstados;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -18,6 +19,10 @@ final class ConsultaController extends AbstractController
     ) {
     }
 
+    /**
+     * Página completa. Renderiza já com o resultado do filtro da URL: funciona sem JavaScript
+     * (o formulário é um GET comum) e permite compartilhar/favoritar o link de uma busca.
+     */
     #[Route('/', name: 'consulta', methods: ['GET'])]
     public function index(Request $request): Response
     {
@@ -28,5 +33,24 @@ final class ConsultaController extends AbstractController
             'situacoes' => $this->situacoes->todasOrdenadas(),
             'ordens' => FiltroProcesso::ORDENS,
         ]);
+    }
+
+    /**
+     * Fragmento HTML (indicadores + resultados) consumido por assets/js/consulta.js (fetch).
+     * O HTML é gerado pelos mesmos componentes Twig da página, com escape automático.
+     */
+    #[Route('/processos/busca', name: 'consulta_busca', methods: ['GET'])]
+    public function busca(Request $request, SimuladorDeEstados $simulador): Response
+    {
+        $simulador->aplicar($request);
+
+        $response = $this->render('consulta/_resultados.html.twig', [
+            'resultado' => $this->consulta->buscar(FiltroProcesso::deRequest($request)),
+            'ordens' => FiltroProcesso::ORDENS,
+        ]);
+        $response->headers->set('Cache-Control', 'no-store');
+        $response->setVary('Accept');
+
+        return $response;
     }
 }
