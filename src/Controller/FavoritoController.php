@@ -25,7 +25,7 @@ final class FavoritoController extends AbstractController
 
     /**
      * PUT marca e DELETE desmarca: verbos idempotentes, então repetir a requisição
-     * (duplo clique, retentativa) nunca inverte o estado por engano - diferente de um "toggle".
+     * (duplo clique, retentativa) nunca inverte o estado por engano, diferente de um "toggle".
      */
     #[Route('/favoritos/{id}', name: 'favorito_alterar', requirements: ['id' => Requirement::DIGITS], methods: ['PUT', 'DELETE'])]
     public function alterar(int $id, Request $request, Favoritos $favoritos, SimuladorDeEstados $simulador): JsonResponse

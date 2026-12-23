@@ -28,10 +28,6 @@
         <div><dt><twig:Icone nome="calendar3" /> Distribuição</dt><dd><time datetime="{{ detalhe.dataDistribuicao|date('Y-m-d') }}">{{ detalhe.dataDistribuicao|date('d/m/Y') }}</time></dd></div>
     </dl>
 
-    {% if detalhe.descricao %}
-        <p class="detalhe__descricao">{{ detalhe.descricao }}</p>
-    {% endif %}
-
     <section class="detalhe__movimentacoes" aria-labelledby="detalhe-movs">
         <h4 id="detalhe-movs">Movimentações <span class="visually-hidden">(da mais recente para a mais antiga)</span></h4>
         {% if detalhe.movimentacoes is empty %}

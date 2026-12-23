@@ -26,7 +26,7 @@ final class ProcessoResumo
     ) {
     }
 
-    /** "Autor × Réu" - com várias partes no mesmo polo, junta por vírgula. */
+    /** "Autor × Réu", com várias partes no mesmo polo, junta por vírgula. */
     public function partesTexto(): string
     {
         $ativo = implode(', ', $this->poloAtivo);

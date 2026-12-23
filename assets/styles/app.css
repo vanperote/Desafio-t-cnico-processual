@@ -19,7 +19,7 @@
     --pj-sombra: 0 14px 32px rgba(0, 81, 62, .12), 0 3px 8px rgba(0, 81, 62, .08);
     --pj-sombra-alta: 0 22px 44px rgba(0, 81, 62, .16), 0 6px 14px rgba(0, 81, 62, .1);
 
-    /* Variantes de status (badge, ícone de indicador) - contraste AA verificado para texto. */
+    /* Variantes de status (badge, ícone de indicador), contraste AA verificado para texto. */
     --pj-info-fundo: #d6f2f9;   --pj-info-texto: #0b5566;
     --pj-alerta-fundo: #fcefc7; --pj-alerta-texto: #6b4e00;
     --pj-sucesso-fundo: #dbe9df; --pj-sucesso-texto: #22513a;
