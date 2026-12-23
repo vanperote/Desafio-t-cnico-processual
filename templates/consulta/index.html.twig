@@ -12,7 +12,7 @@
 
     {# GET comum: sem JavaScript a busca continua funcionando (recarrega a página). Com JS, o controller intercepta. #}
     <form id="form-filtros" class="card-filtros" action="{{ path('consulta') }}" method="get" role="search"
-          aria-label="Filtrar processos" data-consulta-target="formulario" data-action="consulta#buscar">
+          aria-label="Filtrar processos" data-consulta-target="formulario" data-action="consulta#buscar" novalidate>
         <twig:CampoFiltro id="filtro-numero" nome="numero" rotulo="Número do processo" tipo="search" icone="search"
                           placeholder="Ex.: 0001234-56.2024.8.19.0001" :valor="filtro.numero"
                           :controle="{inputmode: 'numeric', maxlength: 30}" />
