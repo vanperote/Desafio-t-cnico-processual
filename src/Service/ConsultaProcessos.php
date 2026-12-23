@@ -34,7 +34,7 @@ final class ConsultaProcessos
         $contagem = $this->processos->contarPorSituacao($filtro);
         $total = array_sum($contagem);
 
-        // Página fora do intervalo (ex.: filtro mudou) volta para a última página válida.
+        // Ajusta a página quando o filtro muda e o total diminui.
         $ultimaPagina = max(1, (int) ceil($total / FiltroProcesso::POR_PAGINA));
         if ($filtro->pagina > $ultimaPagina) {
             $filtro = $filtro->naPagina($ultimaPagina);
