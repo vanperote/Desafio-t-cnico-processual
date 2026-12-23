@@ -4,7 +4,7 @@
 
 {% block body %}
 {% set total = itens|length %}
-<div data-favoritos-lista>
+<div data-controller="favoritos-lista">
     <header class="cabecalho-pagina">
         <h1>Meus favoritos</h1>
         <p>Processos que você marcou com a estrela para acompanhar.</p>
@@ -25,10 +25,10 @@
     <section class="card-lista" aria-labelledby="titulo-favoritos">
         <header class="card-lista__topo">
             <h2 class="card-lista__titulo" id="titulo-favoritos" tabindex="-1">
-                Favoritos <span class="card-lista__contagem" data-favoritos-contagem>{{ total == 1 ? '1 processo' : total ~ ' processos' }}</span>
+                Favoritos <span class="card-lista__contagem" data-favoritos-lista-target="contagem">{{ total == 1 ? '1 processo' : total ~ ' processos' }}</span>
             </h2>
         </header>
-        <div data-favoritos-itens>
+        <div data-favoritos-lista-target="lista">
             {% if total == 0 %}
                 {{ include('favoritos/_vazio.html.twig') }}
             {% else %}
@@ -37,7 +37,7 @@
         </div>
     </section>
 
-    <template id="modelo-favoritos-vazio">{{ include('favoritos/_vazio.html.twig') }}</template>
-    <p class="visually-hidden" role="status" aria-live="polite" data-favoritos-anuncio></p>
+    <template data-favoritos-lista-target="modeloVazio">{{ include('favoritos/_vazio.html.twig') }}</template>
+    <p class="visually-hidden" role="status" aria-live="polite" data-favoritos-lista-target="anuncio"></p>
 </div>
 {% endblock %}

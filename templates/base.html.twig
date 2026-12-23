@@ -5,13 +5,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{% block title %}{{ nome_aplicacao }}{% endblock %} · {{ nome_aplicacao }}</title>
     <meta name="csrf-token-favorito" content="{{ csrf_token('favorito') }}">
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230b1a3f'/%3E%3C/svg%3E">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23006751'/%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     {% block stylesheets %}{% endblock %}
     {% block javascripts %}
         {{ importmap('app') }}
     {% endblock %}
 </head>
-<body>
+<body data-controller="detalhes aviso">
     <a class="visually-hidden-focusable link-pular" href="#conteudo">Pular para o conteúdo</a>
 
     <header class="topo">
@@ -29,9 +32,9 @@
                     <twig:Icone nome="star" /> Favoritos
                 </a>
             </nav>
-            <div class="topo__usuario" aria-label="Usuário (fictício): André Recker">
-                <span class="topo__avatar" aria-hidden="true">AR</span>
-                <span class="topo__nome" aria-hidden="true">André Recker</span>
+            <div class="topo__usuario" aria-label="Usuário (fictício): Vanessa Perote">
+                <span class="topo__avatar" aria-hidden="true">VP</span>
+                <span class="topo__nome" aria-hidden="true">Vanessa Perote</span>
             </div>
         </div>
     </header>
@@ -44,31 +47,31 @@
         <div class="container">© {{ 'now'|date('Y') }} {{ nome_aplicacao }} · Dados fictícios para o desafio técnico</div>
     </footer>
 
-    {# Painel lateral de detalhes (Desktop 02). Conteúdo carregado sob demanda por assets/js/detalhes.js. #}
+    {# Painel lateral de detalhes (Desktop 02). Conteúdo carregado sob demanda pelo controller "detalhes". #}
     <div class="offcanvas offcanvas-end painel-detalhes" tabindex="-1" id="painel-detalhes"
-         aria-labelledby="painel-detalhes-titulo">
+         aria-labelledby="painel-detalhes-titulo" data-detalhes-target="painel">
         <div class="offcanvas-header">
             <h2 class="offcanvas-title" id="painel-detalhes-titulo">Detalhes do processo</h2>
             <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Fechar detalhes"></button>
         </div>
-        <div class="offcanvas-body" data-detalhes-corpo aria-busy="false"></div>
+        <div class="offcanvas-body" data-detalhes-target="corpo" aria-busy="false"></div>
     </div>
-    <template id="modelo-detalhes-carregando">
+    <template data-detalhes-target="modeloCarregando">
         <twig:EstadoMensagem tipo="carregando" titulo="Carregando detalhes…" />
     </template>
-    <template id="modelo-detalhes-erro">
+    <template data-detalhes-target="modeloErro">
         <twig:EstadoMensagem tipo="erro" titulo="Não foi possível carregar os detalhes" mensagem="Verifique a conexão e tente novamente.">
-            <button type="button" class="btn btn-primary" data-acao="detalhes-tentar">
+            <button type="button" class="btn btn-primary" data-action="detalhes#tentarNovamente">
                 <twig:Icone nome="arrow-clockwise" /> Tentar novamente
             </button>
         </twig:EstadoMensagem>
     </template>
 
-    {# Avisos curtos (ex.: falha ao favoritar). Texto inserido via textContent por assets/js/aviso.js. #}
+    {# Avisos curtos (ex.: falha ao favoritar). Texto inserido via textContent pelo controller "aviso". #}
     <div class="toast-container position-fixed bottom-0 end-0 p-3">
-        <div class="toast align-items-center text-bg-dark border-0" id="aviso" role="alert" aria-live="assertive" aria-atomic="true">
+        <div class="toast align-items-center text-bg-dark border-0" role="alert" aria-live="assertive" aria-atomic="true" data-aviso-target="toast">
             <div class="d-flex">
-                <div class="toast-body" data-aviso-mensagem></div>
+                <div class="toast-body" data-aviso-target="mensagem"></div>
                 <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Fechar aviso"></button>
             </div>
         </div>

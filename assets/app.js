@@ -1,4 +1,3 @@
-/*
- * Ponto de entrada (AssetMapper + importmap, sem etapa de build e sem Node).
- * Os estilos e os módulos de interação entram nas próximas etapas.
- */
+import './bootstrap.js';
+import 'bootstrap/dist/css/bootstrap.min.css';
+import './styles/app.css';

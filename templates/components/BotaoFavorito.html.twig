@@ -1,15 +1,17 @@
 {#
   Botão de alternância (aria-pressed) para favoritar um processo.
   Props: processoId (int), numero (string), favorito (bool)
-  Comportamento em assets/js/favoritos.js. Sincroniza com as outras estrelas do mesmo processo (tabela, card, painel) via evento "favorito:alterado".
+  Sincroniza com as outras estrelas do mesmo processo (tabela, card, painel) via evento "favorito:alterado".
 #}
 {% props processoId, numero, favorito = false %}
 <button type="button" {{ attributes.defaults({class: 'btn-favorito'}) }}
         aria-pressed="{{ favorito ? 'true' : 'false' }}"
         aria-label="Favoritar processo {{ numero }}"
         title="{{ favorito ? 'Remover dos favoritos' : 'Adicionar aos favoritos' }}"
-        data-favorito-url="{{ path('favorito_alterar', {id: processoId}) }}"
-        data-processo="{{ processoId }}">
+        data-controller="favorito"
+        data-favorito-url-value="{{ path('favorito_alterar', {id: processoId}) }}"
+        data-favorito-processo-value="{{ processoId }}"
+        data-action="favorito#alternar">
     <twig:Icone nome="star" class="btn-favorito__vazia" />
     <twig:Icone nome="star-fill" class="btn-favorito__cheia" />
 </button>

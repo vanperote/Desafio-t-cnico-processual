@@ -4,15 +4,15 @@
 
 {% block body %}
 {% set filtro = resultado.filtro %}
-<div data-consulta data-url="{{ path('consulta_busca') }}">
+<div data-controller="consulta" data-consulta-url-value="{{ path('consulta_busca') }}">
     <header class="cabecalho-pagina">
         <h1>Consulta de processos</h1>
         <p>Pesquise e acompanhe processos judiciais de forma rápida e segura.</p>
     </header>
 
-    {# GET comum: sem JavaScript a busca continua funcionando (recarrega a página). Com JS, assets/js/consulta.js intercepta. #}
+    {# GET comum: sem JavaScript a busca continua funcionando (recarrega a página). Com JS, o controller intercepta. #}
     <form id="form-filtros" class="card-filtros" action="{{ path('consulta') }}" method="get" role="search"
-          aria-label="Filtrar processos">
+          aria-label="Filtrar processos" data-consulta-target="formulario" data-action="consulta#buscar">
         <twig:CampoFiltro id="filtro-numero" nome="numero" rotulo="Número do processo" tipo="search" icone="search"
                           placeholder="Ex.: 0001234-56.2024.8.19.0001" :valor="filtro.numero"
                           :controle="{inputmode: 'numeric', maxlength: 30}" />
@@ -23,25 +23,25 @@
         <twig:CampoFiltro id="filtro-situacao" nome="situacao" rotulo="Situação" tipo="select"
                           :opcoes="opcoesSituacao" opcaoVazia="Todas" :valor="filtro.situacao" />
         <div class="card-filtros__acoes">
-            <button type="submit" class="btn btn-primary btn-buscar" data-consulta-buscar>
+            <button type="submit" class="btn btn-primary btn-buscar" data-consulta-target="botaoBuscar">
                 <twig:Icone nome="search" /> Buscar
             </button>
-            <a class="btn btn-link btn-limpar" href="{{ path('consulta') }}" data-acao="limpar-filtros">Limpar filtros</a>
+            <a class="btn btn-link btn-limpar" href="{{ path('consulta') }}" data-action="consulta#limpar">Limpar filtros</a>
         </div>
     </form>
 
-    <div class="regiao-resultados" data-consulta-conteudo aria-busy="false">
+    <div class="regiao-resultados" data-consulta-target="conteudo" aria-busy="false">
         {{ include('consulta/_resultados.html.twig') }}
     </div>
 
-    <p class="visually-hidden" role="status" aria-live="polite" data-consulta-anuncio></p>
+    <p class="visually-hidden" role="status" aria-live="polite" data-consulta-target="anuncio"></p>
 
-    <template id="modelo-consulta-carregando">
+    <template data-consulta-target="modeloCarregando">
         <twig:EstadoMensagem tipo="carregando" titulo="Carregando processos…" />
     </template>
-    <template id="modelo-consulta-erro">
+    <template data-consulta-target="modeloErro">
         <twig:EstadoMensagem tipo="erro" titulo="Não foi possível carregar os processos" mensagem="Ocorreu uma falha na requisição. Seus filtros foram mantidos.">
-            <button type="button" class="btn btn-primary" data-acao="consulta-tentar">
+            <button type="button" class="btn btn-primary" data-action="consulta#tentarNovamente">
                 <twig:Icone nome="arrow-clockwise" /> Tentar novamente
             </button>
         </twig:EstadoMensagem>

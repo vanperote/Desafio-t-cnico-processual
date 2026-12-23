@@ -5,14 +5,15 @@
   Props:
     processo  App\Dto\ProcessoResumo (obrigatório)
     variante  linha | card
-  Usado na Consulta e em Favoritos. Ações "Detalhes" e número abrem o painel lateral (assets/js/detalhes.js).
+  Usado na Consulta e em Favoritos. Ações "Detalhes" e número abrem o painel lateral (controller "detalhes").
 #}
 {% props processo, variante = 'linha' %}
 {% set urlDetalhes = path('processo_detalhes', {id: processo.id}) %}
 {% set partes = processo.partesTexto() ?: '-' %}
 {% set acaoDetalhes = {
-    'data-detalhes-url': urlDetalhes,
-    'data-processo': processo.id,
+    'data-action': 'detalhes#abrir',
+    'data-detalhes-url-param': urlDetalhes,
+    'data-detalhes-processo-param': processo.id,
 } %}
 
 {% if variante == 'card' %}

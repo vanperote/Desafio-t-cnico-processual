@@ -11,3 +11,4 @@
 /composer.sandbox.json
 /composer.sandbox.lock
 /config/reference.php
+.DS_Store

@@ -7,7 +7,7 @@
             {% for pagina in 1..paginas %}
                 <li class="page-item{{ pagina == atual ? ' active' : '' }}">
                     <a class="page-link" href="{{ path('consulta', resultado.filtro.naPagina(pagina).paraQuery()) }}"
-                       data-pagina="{{ pagina }}"
+                       data-action="consulta#paginar" data-consulta-pagina-param="{{ pagina }}"
                        {% if pagina == atual %}aria-current="page"{% endif %}
                        aria-label="Página {{ pagina }}">{{ pagina }}</a>
                 </li>
