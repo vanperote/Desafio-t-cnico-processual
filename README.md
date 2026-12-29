@@ -37,8 +37,8 @@ com **MySQL 8** modelado a partir do material de apoio.
 ## 2. Instalação
 
 ```bash
-git clone <url-do-repositorio> portal-juridico
-cd portal-juridico
+git clone https://github.com/vanperote/Desafio-t-cnico-processual.git
+cd Desafio-t-cnico-processual
 
 # 1) Dependências PHP. O post-install também baixa o Bootstrap (CSS + JS) para assets/vendor (importmap:install).
 composer install
