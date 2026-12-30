@@ -19,7 +19,8 @@ com **MySQL 8** modelado a partir do material de apoio.
 5. [Testes](#5-testes)
 6. [Arquitetura](#6-arquitetura)
 7. [Decisões técnicas](#7-decisões-técnicas)
-8. [Tempo gasto](#8-tempo-gasto)
+8. [Limitações](#8-limitações)
+9. [Tempo gasto](#9-tempo-gasto)
 
 ---
 
@@ -168,7 +169,16 @@ Resumo:
 13. **PUT/DELETE idempotentes + CSRF** para favoritos; atualização otimista com rollback em caso de falha.
 14. **Paleta em tons de verde** porque combina com o tema jurídico. Passa seriedade sem ficar pesado. O verde escuro do header contrasta bem com o branco e funciona nos dois modos (claro/escuro). As variantes de status (azul, amarelo, verde claro) saíram do protótipo e passam no contraste AA.
 
-## 8. Tempo gasto
+## 8. Limitações
+
+- **Favoritos sem usuário:** o desafio dispensa login, então os favoritos são únicos para toda a aplicação. Com autenticação, a unicidade passaria a ser por usuário e processo.
+- **Paginação simples:** todos os números de página são exibidos. Com muitos resultados, seria preciso resumir com reticências.
+- **Busca por trecho:** o `LIKE '%termo%'` não aproveita o índice. Atende ao volume do desafio; em uma base grande, o caminho seria avaliar um índice full-text.
+- **Dependência de JavaScript:** a consulta, os filtros e a paginação funcionam sem JavaScript; o painel de detalhes e os favoritos, não.
+- **Testes:** cobrem o PHP e o HTML gerado. O comportamento dos controllers Stimulus não tem teste automatizado.
+- **Somente consulta:** não há telas para cadastrar ou editar processos; os dados vêm das fixtures.
+
+## 9. Tempo gasto
 
 | Etapa | Estimado | Gasto |
 |---|---|---|
